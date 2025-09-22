@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>хихихи)))</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      flex-direction: column;
+    }
+    .text, .checkbox-container, .final-text {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+      font-weight: 700;
+      user-select: none;
+      text-align: center;
+      /* стиль текста — градиент и тень */
+      background: linear-gradient(135deg, #ff87ca, #d46ba7, #f791b2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow:
+        0 2px 5px rgba(0,0,0,0.15),
+        0 0 10px rgba(255, 105, 180, 0.5);
+    }
+    .text.visible, .checkbox-container.visible, .final-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .text {
+      font-size: 4rem;
+      margin: 0;
+    }
+    .checkbox-container {
+      margin-top: 25px;
+      font-size: 2rem;
+      background: none;
+      color: #922d59;
+      /* здесь текст обычный цвет, но с небольшой тенью */
+      -webkit-text-fill-color: initial;
+      background: none;
+      text-shadow: 0 0 3px #fff8;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      user-select: none;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      accent-color: #d46ba7;
+      border-radius: 5px;
+      transition: box-shadow 0.3s ease;
+    }
+    input[type="checkbox"]:focus {
+      outline: none;
+      box-shadow: 0 0 5px 2px #f48fb1;
+    }
+    .final-text {
+      font-size: 4rem;
+      margin-top: 0;
+      background: linear-gradient(135deg, #f48fb1, #d46ba7, #b6517a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow:
+        0 2px 8px rgba(182, 43, 92, 0.6),
+        0 0 12px rgba(182, 43, 92, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="text1" class="text">солнце)</div>
+
+  <label id="checkboxContainer" class="checkbox-container" for="loveCheckbox" tabindex="0">
+    <input type="checkbox" id="loveCheckbox" />
+    что такое?)
+  </label>
+
+  <div id="finalText" class="final-text">ничего)</div>
+
+  <script>
+    const text1 = document.getElementById('text1');
+    const checkboxContainer = document.getElementById('checkboxContainer');
+    const checkbox = document.getElementById('loveCheckbox');
+    const finalText = document.getElementById('finalText');
+
+    // Показываем первый текст снизу плавно
+    setTimeout(() => {
+      text1.classList.add('visible');
+    }, 100);
+
+    // Через 3 секунды показываем чекбокс снизу
+    setTimeout(() => {
+      checkboxContainer.classList.add('visible');
+    }, 3100);
+
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        // исчезаем плавно
+        text1.classList.remove('visible');
+        checkboxContainer.classList.remove('visible');
+
+        // через 0.5с показываем финальный текст снизу
+        setTimeout(() => {
+          finalText.classList.add('visible');
+        }, 500);
+      }
+    });
+
+    // Для удобства можно добавить навигацию по label с помощью клавиатуры
+    checkboxContainer.addEventListener('keydown', (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        checkbox.checked = !checkbox.checked;
+        checkbox.dispatchEvent(new Event('change'));
+      }
+    });
+  </script>
+
+</body>
+</html>
